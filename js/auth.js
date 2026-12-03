@@ -11,7 +11,7 @@ function doAuth(){const e=v('em').trim().toLowerCase(),p=v('pw');if(!e||p.length
 if(tab=='up'){if(db.users[e])return bad('Email sudah terdaftar');if(!v('nm').trim())return bad('Nama wajib diisi');
  db.users[e]={name:v('nm').trim(),pass:p,role:v('rl'),ibu:null,anak:[],bp:[],riw:{l:[],n:''},done:{}}}
 else if(!db.users[e]||db.users[e].pass!==p)return bad('Email atau sandi salah');
-db.ses=e;save();splash(()=>go('dashboard'))}
-function out(){const m=document.createElement('div');m.className='mod';m.innerHTML=`<div class="md"><b>Keluar dari akun?</b><p>Data tetap aman di akun Anda dan bisa dibuka lagi untuk masuk.</p><div><button class="btn g" onclick="this.closest('.mod').remove()">Batal</button><button class="btn" onclick="db.ses=null;save();tab='in';this.closest('.mod').remove();render()">Ya, keluar</button></div></div>`;document.body.appendChild(m)}
+db.ses=e;if(db.users[e].role!='admin'){trkEnd();const n=Date.now();ss0={u:e,s:n,e:n,l:1};db.sess.push(ss0)}save();splash(()=>go(db.users[e].role=='admin'?'adm':'dashboard'))}
+function out(){const m=document.createElement('div');m.className='mod';m.innerHTML=`<div class="md"><b>Keluar dari akun?</b><p>Data tetap aman di akun Anda dan bisa dibuka lagi untuk masuk.</p><div><button class="btn g" onclick="this.closest('.mod').remove()">Batal</button><button class="btn" onclick="trkEnd();ss0=null;db.ses=null;save();tab='in';this.closest('.mod').remove();render()">Ya, keluar</button></div></div>`;document.body.appendChild(m)}
 document.addEventListener('click',e=>{const p=$('pop');if(p&&!e.target.closest('.usr,.pop'))p.classList.remove('show')});
 function go(p){document.querySelector('aside')?.classList.remove('open');const pg=document.querySelector('.pg'),d=()=>{page=p;location.hash=p;render();scrollTo(0,0)};if(pg&&db.ses&&p!=page){pg.classList.add('out');setTimeout(d,170)}else d()}

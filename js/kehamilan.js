@@ -15,9 +15,9 @@ function warnR(){return U().riw.l.some(x=>['Hipertensi','Diabetes','Penyakit jan
 function tg(x,el){const l=U().riw.l;l.includes(x)?l.splice(l.indexOf(x),1):l.push(x);save();el.classList.toggle('on');$('rw').innerHTML=warnR()}
 
 function edukasi(){const u=U(),n=u.role=='nakes';
-return `<h2>Edukasi Tanda Bahaya Kehamilan</h2>${n?`<div class="card"><h3>Tambah materi</h3><label>Judul</label><input id="et"><label>Isi</label><textarea id="eb" rows="4"></textarea><label>Gambar (opsional)</label><input type="file" accept="image/*" onchange="pick(this,'anak')"><button class="btn" onclick="addEdu()">Terbitkan</button></div>`:''}
+return `<h2>Edukasi Tanda Bahaya Kehamilan</h2>${n?`<div class="card"><h3>Tambah materi</h3><label>Judul</label><input id="et"><label>Isi</label><textarea id="eb" rows="4"></textarea><label>Gambar (opsional)</label>${fotoBox('edu')}<button class="btn" onclick="addEdu()">Terbitkan</button></div>`:''}
 ${db.edu.map((e,x)=>`<div class="card"><h3>${esc(e.t)}</h3>${e.img?`<img src="${e.img}" style="max-width:100%;border-radius:12px;margin:8px 0" alt="">`:''}<p>${esc(e.b)}</p>${n?`<button class="btn r" onclick="db.edu.splice(${x},1);save();render()">Hapus</button>`:''}</div>`).join('')}`}
-function addEdu(){if(!v('et').trim()||!v('eb').trim())return toast('Judul dan isi wajib');db.edu.unshift({t:v('et'),b:v('eb'),img:photo.anak});photo.anak='';save();render()}
+function addEdu(){if(!v('et').trim()||!v('eb').trim())return toast('Judul dan isi wajib');db.edu.unshift({t:v('et'),b:v('eb'),img:photo.edu||''});photo.edu='';save();render()}
 
 function kunjungan(){const n=needHamil();if(n)return '<h2>Jadwal Kunjungan</h2>'+n;const u=U(),h=new Date(u.ibu.hpht);
 const V=[['TM1',8,'Kunjungan 1: USG, konfirmasi kehamilan, cek kondisi ibu'],['TM1',12,'Kunjungan 2: perkembangan kehamilan dan perubahan kondisi ibu'],['TM2',20,'Kunjungan 3: USG, DJJ, cek kondisi janin'],['TM3',30,'Kunjungan 4: USG, perkembangan janin, perubahan pada ibu'],['TM3',36,'Kunjungan 5: DJJ, posisi janin, persiapan persalinan'],['TM3',38,'Kunjungan 6: evaluasi menjelang persalinan']];
@@ -29,7 +29,7 @@ function wchart(i){const u=U(),bmi=i.bb/((i.tb/100)**2),[rl,rh]=bmi<18.5?[.44,.5
 const lo=x=>x<=13?.5*x/13:.5+rl*(x-13),hi=x=>x<=13?2*x/13:2+rh*(x-13),X=x=>30+x*7.2,Y=g=>150-g*7.5,pts=[...Array(41).keys()];
 const band=pts.map(x=>`${X(x)},${Y(hi(x))}`).concat(pts.slice().reverse().map(x=>`${X(x)},${Y(lo(x))}`)).join(' ');
 const pl=(u.wt||[]).filter(e=>e.w>=0&&e.w<=42).map(e=>[X(e.w),Y(e.k-i.bb)]);
-return `<svg viewBox="0 0 330 165" style="width:100%"><polygon points="${band}" fill="#10b98133"/>${pl.length>1?`<polyline points="${pl.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#059669" stroke-width="3"/>`:''}${pl.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#059669"/>`).join('')}<text x="30" y="162" font-size="9" fill="#64748b">minggu 0</text><text x="300" y="162" font-size="9" fill="#64748b">40</text><text x="2" y="14" font-size="9" fill="#64748b">kenaikan kg</text></svg>`}
+return `<svg viewBox="0 0 330 165" style="width:100%"><polygon points="${band}" fill="#14b8a633"/>${pl.length>1?`<polyline points="${pl.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#0d9488" stroke-width="3"/>`:''}${pl.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#0d9488"/>`).join('')}<text x="30" y="162" font-size="9" fill="#64748b">minggu 0</text><text x="300" y="162" font-size="9" fill="#64748b">40</text><text x="2" y="14" font-size="9" fill="#64748b">kenaikan kg</text></svg>`}
 function addWt(){const k=+v('wkg');if(!k)return toast('Isi berat badan');const u=U();(u.wt=u.wt||[]).push({d:Date.now(),w:wk(u.ibu.hpht),k});save();render()}
 function due(){const u=U(),i=u.ibu;if(!i||!i.hpht)return null;const w=wk(i.hpht),K=[8,12,20,30,36,38],x=K.findIndex((k,n)=>!u.done['v'+n]&&k-w<=1&&k-w>=-2);return x<0?null:{x,k:K[x]}}
 const remindCard=()=>{const d=due();return d?`<div class="card" style="background:var(--warn);color:var(--wt)"><b>\u23f0 Kunjungan ke-${d.x+1} (minggu ${d.k}) sudah dekat</b><div style="margin-top:8px"><button class="btn" onclick="go('kunjungan')">Lihat jadwal</button></div></div>`:''};
