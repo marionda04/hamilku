@@ -9,8 +9,8 @@ bal:['Variasikan menu: protein hewani, sayur, buah tiap hari.','Pantau tinggi da
 pra:['Gizi seimbang (Isi Piringku): karbohidrat, protein, sayur, buah, batasi gula.','Tidur 10–13 jam/hari (usia 3–5 tahun).','Batasi layar maksimal 1 jam/hari, aktif bergerak minimal 180 menit/hari.','Periksa gigi berkala dan lengkapi imunisasi lanjutan.','Sumber: WHO Guidelines on Physical Activity, Sedentary Behaviour and Sleep for under 5s (2019), Kemenkes RI']};
 
 function phases(u){const r=[],i=u.ibu;
-if(i){const d=i.lahir?Math.floor((Date.now()-new Date(i.lahir))/DAY):-1;
- if(i.lahir&&d>=0&&d<=42)r.push({k:'nifas',t:'Nifas',d:`Hari ke-${d} dari 42`,adv:ADV.nifas,p:d/42});
+if(i){const d=i.lahir?Math.round((new Date(new Date().toDateString())-pdt(i.lahir))/DAY)+1:-1;
+ if(i.lahir&&d>=1&&d<=42)r.push({k:'nifas',t:'Nifas',d:`Hari ke-${d} dari 42`,adv:ADV.nifas,p:d/42});
  if(i.hpht&&(!i.lahir||new Date(i.hpht)>new Date(i.lahir))){const w=wk(i.hpht);
   if(w>=0&&w<=42){const tm=w<=13?1:w<=28?2:3;r.push({k:'hamil',t:'Kehamilan',d:`Minggu ke-${w} (bulan ke-${Math.min(9,Math.floor(w/4.345)+1)}) · Trimester ${tm}`,adv:ADV['tm'+tm],p:w/40,w})}}}
 (u.anak||[]).forEach(a=>{const m=mo(a.lahir);

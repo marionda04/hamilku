@@ -181,3 +181,180 @@ a.btn{display:inline-block;text-decoration:none}.chips .chip b{font-weight:600}
 .ph-bayi{border-top:4px solid #38bdf8;background-image:linear-gradient(180deg,#e0f2fe88,transparent 110px)}
 .ph-bal,.ph-pra{border-top:4px solid #fbbf24;background-image:linear-gradient(180deg,#fef3c788,transparent 110px)}
 .r-admin .sos{display:none}
+
+/* ============================================================
+   ==== PALET PINK SOFT (pastel blush) ====
+   ============================================================ */
+
+/* ---- 1. Token ---- */
+:root{
+  --rose-50:#fff5f8;  --rose-100:#ffe4ec; --rose-200:#fecdd8;
+  --rose-300:#fbb6c8; --rose-400:#f4a8c0; --rose-500:#ec8ba8;
+  --rose-600:#db6b8f; --rose-700:#c14e73; --rose-800:#9d3a5c;
+  --rose-900:#6d2440; --rose-950:#4a1528;
+  --mauve-400:#d4a8d4; --mauve-500:#c89ac8;
+  --pri2:#fff5f8;    /* override teal lama */
+}
+
+/* ---- 2. Body & aurora (semua pink pastel, saturasi rendah) ---- */
+body{background:#fff5f8}
+#app:before{background:
+  radial-gradient(600px 420px at 85% 0,#fbb6c826,transparent),
+  radial-gradient(520px 420px at 0 100%,#fecdd826,transparent),
+  radial-gradient(420px 320px at 55% 45%,#d4a8d420,transparent),
+  radial-gradient(360px 300px at 100% 80%,#f4a8c01a,transparent)}
+
+/* ---- 3. Tombol utama — gradasi blush → rose (tidak ada magenta) ---- */
+.btn{
+  background:linear-gradient(135deg,#fbb6c8 0%,#f4a8c0 50%,#ec8ba8 100%);
+  color:#6d2440;             /* teks wine soft → kontras dengan pink muda */
+  box-shadow:0 6px 16px -6px #ec8ba866,inset 0 1px 0 #ffffff88;
+}
+.btn:hover{
+  box-shadow:0 12px 22px -8px #ec8ba866,inset 0 1px 0 #ffffff88;
+}
+
+/* Tombol sekunder — pink sangat muda */
+.btn.g{
+  background:#fff5f8;
+  color:#c14e73;
+  box-shadow:inset 0 0 0 1.5px #fbb6c8;
+}
+.btn.g:hover{background:#ffe4ec}
+
+/* Tombol danger — tetap rose lembut */
+.btn.r{
+  background:#fff1f2;
+  color:#9d3a5c;
+  box-shadow:inset 0 0 0 1.5px #fecdd3;
+}
+
+/* ---- 4. Nav aktif — rose pudar, tanpa magenta ---- */
+.nv.on{
+  background:linear-gradient(135deg,#f4a8c0,#db6b8f);
+  color:#fff;
+  box-shadow:0 6px 18px #f4a8c033,inset 0 1px 0 #ffffff55;
+}
+.nv:hover{background:#fbb6c81a}
+
+/* ---- 5. Banner hero — wine soft ke rose (bukan hot pink) ---- */
+.ban{
+  background:
+    radial-gradient(circle at 88% 12%,#d4a8d455,transparent 45%),
+    radial-gradient(circle at 5% 100%,#f4a8c04d,transparent 50%),
+    linear-gradient(135deg,#6d2440,#9d3a5c 55%,#c14e73)
+}
+.ban:before{background:radial-gradient(#fbb6c888,transparent 65%)}
+.ban h2{
+  background-image:linear-gradient(90deg,#fff,#ffe4ec,#fbb6c8,#d4a8d4);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.ban .stats small{color:#fbb6c8}
+.ban .stats div{background:#ffffff1a;border:1px solid #ffffff22}
+.ban div{color:#fecdd8}
+
+/* ---- 6. Auth & splash — wine soft, tidak terlalu gelap ---- */
+.authbg,.spl{
+  background:
+    radial-gradient(circle at 85% 90%,#db6b8f88,transparent 55%),
+    radial-gradient(circle at 10% 10%,#9d3a5c55,transparent 45%),
+    linear-gradient(160deg,#6d2440,#9d3a5c 55%,#c14e73)
+}
+.authbg:before{background:radial-gradient(#d4a8d455,transparent 65%)}
+.as,.af{color:#fbb6c8}
+.sb p{color:#fecdd8}
+.sb small{color:#fbb6c8}
+.sb h1,.at{color:#fff}
+.lg{box-shadow:0 8px 24px #6d244055}
+.lc{background:#ffffffee}
+
+/* ---- 7. Fase — beda hue tipis, semua pastel ---- */
+.ph-hamil  {border-top:4px solid #f4a8c0; background-image:linear-gradient(180deg,#ffe4ec99,transparent 110px)}
+.ph-nifas  {border-top:4px solid #d4a8d4; background-image:linear-gradient(180deg,#f5e4f599,transparent 110px)}
+.ph-bayi   {border-top:4px solid #fbb6c8; background-image:linear-gradient(180deg,#ffe8ee99,transparent 110px)}
+.ph-bal    {border-top:4px solid #f9c8c8; background-image:linear-gradient(180deg,#fff0f099,transparent 110px)}
+.ph-pra    {border-top:4px solid #ec8ba8; background-image:linear-gradient(180deg,#ffdde799,transparent 110px)}
+
+/* ---- 8. Form & interaksi ---- */
+input:focus,select:focus,textarea:focus{
+  border-color:#f4a8c0;
+  box-shadow:0 0 0 4px #f4a8c022;
+}
+input[type=file]{
+  border-color:#fbb6c8;
+  background:#fff5f8;
+}
+input[type=file]:hover{border-color:#f4a8c0}
+input[type=file]::file-selector-button{
+  background:linear-gradient(135deg,#fbb6c8,#ec8ba8);
+  color:#6d2440;
+}
+input[type=checkbox]:checked{
+  background:linear-gradient(135deg,#fbb6c8,#db6b8f);
+  box-shadow:0 4px 12px #f4a8c044;
+}
+
+/* ---- 9. Chip, checklist, tag ---- */
+.chip.on{
+  background:linear-gradient(135deg,#fff5f8,#ffe4ec);
+  border-color:#f4a8c0;
+  box-shadow:0 6px 18px #f4a8c01a;
+}
+.chip.on .ck{
+  background:linear-gradient(135deg,#f4a8c0,#db6b8f);
+}
+.chk.on{background:#fff5f8;border-color:#f4a8c0;color:#c14e73}
+.tag{
+  background:#fff5f8;
+  color:#c14e73;
+  box-shadow:0 0 0 1px #fbb6c826;
+}
+
+/* ---- 10. Kartu glass ---- */
+.card{box-shadow:0 6px 24px #ec8ba80d,inset 0 1px 0 #fff}
+.card:hover{box-shadow:0 14px 36px #ec8ba81f}
+.card:before{background:radial-gradient(260px circle at var(--x,50%) var(--y,50%),#fbb6c822,transparent 70%)}
+
+/* ---- 11. Data visualisasi — pastel bertahap ---- */
+.br i{background:linear-gradient(90deg,#fecdd8,#f4a8c0,#db6b8f)}
+.vb i{background:linear-gradient(180deg,#db6b8f,#f4a8c0 60%,#fbb6c8)}
+.bar i{background:linear-gradient(90deg,#fbb6c8,#ec8ba8)}
+.ring circle[stroke-linecap]{filter:drop-shadow(0 0 4px #f4a8c0)}
+
+/* ---- 12. Datepicker ---- */
+.dd.sel{
+  background:linear-gradient(135deg,#f4a8c0,#db6b8f);
+  box-shadow:0 6px 14px #f4a8c044;
+}
+.dd.td{box-shadow:inset 0 0 0 2px #f4a8c0}
+
+/* ---- 13. Avatar & sidebar ---- */
+.ua{background:linear-gradient(135deg,#f4a8c0,#db6b8f)}
+aside{background:#ffffffcc;backdrop-filter:blur(20px) saturate(1.2);
+  border-right:1px solid #ffe4ec;
+  box-shadow:4px 0 32px #ec8ba80d}
+.ic{background:#fbb6c81a}
+.usr{background:#fff5f899}
+.lo{background:#fff5f8;color:#c14e73}
+
+/* ---- 14. Tombol darurat — tetap rose tapi lebih kalem ---- */
+.sos{
+  background:linear-gradient(135deg,#db6b8f,#9d3a5c);
+  box-shadow:0 8px 20px #9d3a5c4d;
+}
+
+/* ---- 15. Scrollbar & selection ---- */
+::selection{background:#f4a8c033}
+::-webkit-scrollbar-thumb{background:#f4a8c055}
+
+/* ---- 16. Toast & modal ---- */
+#toast{background:#6d2440}
+.mod{background:#4a152899}
+
+/* ---- 17. Auth card — pastel, tidak pekat ---- */
+.lc .tabs{background:#fff5f8}
+.lc .tabs button.on{background:#fff;color:#c14e73;box-shadow:0 1px 3px #ec8ba822}
+.lc .fg{color:#c14e73}
+.lc .big2{background:#fff5f8;color:#c14e73}
